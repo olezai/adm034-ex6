@@ -32,6 +32,15 @@ jobs:
         run: |
           echo "Assembling at: $ASSEMBLY_PLANT"
 
+      - name: Test export Foo as env var
+        run: |
+          export FOO=hello
+
+      - name: Test print Foo var
+        run: |
+          echo "---It shouldn't work.---"
+          echo "FOO is $FOO"
+
   build_car:
     needs: start
     runs-on: ubuntu-latest
