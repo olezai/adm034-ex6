@@ -32,14 +32,10 @@ jobs:
         run: |
           echo "Assembling at: $ASSEMBLY_PLANT"
 
-      - name: Test export Foo as env var
-        run: |
-          export FOO=hello
-
-      - name: Test print Foo var
-        run: |
-          echo "---It shouldn't work.---"
-          echo "FOO is $FOO"
+      - name: Dump github context
+        env:
+          GITHUB_CONTEXT: ${{ toJSON(github) }}
+        run: echo "$GITHUB_CONTEXT"
 
   build_car:
     needs: start
