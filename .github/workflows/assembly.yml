@@ -47,6 +47,8 @@ jobs:
     container: ubuntu:22.04
     env:
       ASSEMBLY_PLANT: "Factory B"
+    outputs:
+      car_tag: ${{ steps.tag_step.outputs.car_tag }}
     steps:
       - name: Print assembly plant
         run: |
@@ -153,6 +155,10 @@ jobs:
     needs: build_car
     runs-on: ubuntu-latest
     steps:
+      - name: Print car tag from build job
+        run: |
+          echo "Testing build: ${{ needs.build_car.outputs.car_tag }}"
+          
       - name: Download car artifact
         uses: actions/download-artifact@v7
         with:
