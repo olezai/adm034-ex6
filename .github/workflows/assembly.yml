@@ -67,6 +67,14 @@ jobs:
             build/spare_parts_car.txt
           retention-days: 1
 
+      - name: Generate build tag
+        id: tag_step
+        run: echo "car_tag=car-build-${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Print build tag
+        run: |
+          echo "Car build tag: ${{ steps.tag_step.outputs.car_tag }}"
+
   build_motorbike:
     needs: start
     runs-on: ubuntu-latest
